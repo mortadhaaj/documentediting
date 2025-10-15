@@ -1,0 +1,165 @@
+.pdf-viewer {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.viewer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.control-group {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.control-button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #cbd5e0;
+  background: white;
+  color: #4a5568;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.control-button:hover:not(:disabled) {
+  background: #f7fafc;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.control-button.primary {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.control-button.primary:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.control-button.success {
+  background: #48bb78;
+  color: white;
+  border-color: #48bb78;
+}
+
+.control-button.success:hover:not(:disabled) {
+  background: #38a169;
+}
+
+.control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-button.small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.zoom-controls {
+  background: #f7fafc;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+.zoom-level {
+  font-weight: 600;
+  color: #4a5568;
+  min-width: 50px;
+  text-align: center;
+}
+
+.viewer-container {
+  position: relative;
+  overflow: auto;
+  max-height: 70vh;
+  background: #f7fafc;
+  border-radius: 6px;
+  padding: 2rem;
+}
+
+.page-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.page-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+.text-regions-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.text-region-box {
+  position: absolute;
+  border: 2px solid rgba(102, 126, 234, 0.5);
+  background: rgba(102, 126, 234, 0.1);
+  pointer-events: none;
+  transition: all 0.2s;
+}
+
+.text-region-box:hover {
+  border-color: rgba(102, 126, 234, 0.8);
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.analysis-info {
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #718096;
+}
+
+.analysis-info p {
+  margin: 0.25rem 0;
+}
+
+.edit-hint {
+  color: #667eea;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .pdf-viewer {
+    padding: 1rem;
+  }
+
+  .viewer-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-group {
+    flex-wrap: wrap;
+  }
+
+  .viewer-container {
+    padding: 1rem;
+  }
+}

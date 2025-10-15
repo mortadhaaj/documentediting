@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Test</title>
+</head>
+<body>
+    <h1>Testing Backend Connection</h1>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <div id="result"></div>
+
+    <script>
+        async function testHealth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                console.log('Fetching from: http://localhost:5000/api/health');
+
+                const response = await fetch('http://localhost:5000/api/health', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                resultDiv.innerHTML = `<pre>SUCCESS:\n${JSON.stringify(data, null, 2)}</pre>`;
+                resultDiv.style.color = 'green';
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<pre>ERROR:\n${error.message}\n\nCheck browser console (F12) for details</pre>`;
+                resultDiv.style.color = 'red';
+            }
+        }
+
+        // Auto-test on load
+        window.onload = () => {
+            console.log('Page loaded. Click button to test or it will auto-test in 2 seconds...');
+            setTimeout(testHealth, 2000);
+        };
+    </script>
+</body>
+</html>

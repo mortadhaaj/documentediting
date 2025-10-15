@@ -1,0 +1,75 @@
+.editable-text-region {
+  position: absolute;
+  cursor: pointer;
+  border: 2px solid rgba(102, 126, 234, 0.5);
+  background: rgba(102, 126, 234, 0.1);
+  transition: all 0.2s;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.editable-text-region:hover {
+  border-color: rgba(102, 126, 234, 0.8);
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.editable-text-region.editing {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  z-index: 10;
+  padding: 4px;
+  overflow: visible;
+  min-height: 40px;
+  width: auto !important;
+  min-width: 200px;
+}
+
+.text-display {
+  display: none;
+}
+
+.text-editor {
+  width: 100%;
+  min-height: 60px;
+  padding: 6px;
+  border: none;
+  outline: none;
+  resize: both;
+  background: white;
+  color: #333;
+  font: inherit;
+  line-height: 1.5;
+  box-sizing: border-box;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.text-editor:focus {
+  outline: none;
+}
+
+/* Show pencil icon on hover */
+.editable-text-region::before {
+  content: '✎';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  color: #667eea;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.editable-text-region:hover::before {
+  opacity: 0.8;
+}
+
+.editable-text-region.editing::before {
+  display: none;
+}

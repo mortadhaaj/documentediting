@@ -1,0 +1,24 @@
+# FastAPI and server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# PDF Processing
+PyMuPDF==1.23.8
+pdf2image==1.16.3
+
+# OCR and Text Detection
+pytesseract==0.3.10
+Pillow==10.1.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# Font Detection and Analysis
+fontTools==4.45.1
+scipy==1.11.4
+
+# Image Processing
+scikit-image==0.22.0
+
+# Utilities
+python-dotenv==1.0.0
